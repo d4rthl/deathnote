@@ -1,3 +1,7 @@
+# reference: 
+# https://developer.apple.com/documentation/security/defining-launch-environment-and-library-constraints?language=objc
+
+
 Category1:
 self:
 (on-authorized-authapfs-volume or on-system-volume)
