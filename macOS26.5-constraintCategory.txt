@@ -1,0 +1,224 @@
+Category1:
+self:
+(on-authorized-authapfs-volume or on-system-volume)
+and launch-type:CS_LAUNCH_TYPE_NONE(1)
+and validation-category:1 / trust-cache-required
+parent:
+is-init-proc
+
+Category2:
+self:
+(on-authorized-authapfs-volume or on-system-volume)
+parent:
+None
+
+Category3:
+self:
+(on-authorized-authapfs-volume or on-system-volume)
+and launch-type in [CS_LAUNCH_TYPE_APPLICATION(0), CS_LAUNCH_TYPE_NONE(1)]
+and validation-category:1 / trust-cache-required
+parent:
+None
+
+Category4:
+self:
+(on-authorized-authapfs-volume or on-system-volume)
+and launch-type in [CS_LAUNCH_TYPE_APPLICATION(0), CS_LAUNCH_TYPE_NONE(1)]
+and validation-category:1 / trust-cache-required
+parent:
+(
+on-system-volume
+and signing-identifier:'com.apple.mbfloagent'
+and validation-category:1 / trust-cache-required
+)
+or is-init-proc
+
+Category5:
+self:
+validation-category:1 / trust-cache-required
+parent:
+(
+on-system-volume
+and signing-identifier:'com.apple.mbfloagent'
+and validation-category:1 / trust-cache-required
+)
+or is-init-proc
+
+Category6:
+self:
+(
+not in-tc-with-constraint-category
+or is-sip-protected
+or on-authorized-authapfs-volume
+or on-system-volume
+)
+and launch-type:CS_LAUNCH_TYPE_NONE(1)
+and validation-category:1 / trust-cache-required
+parent:
+(
+apple-internal
+and entitlements query(
+com.apple.private.set-launch-type.internal == 1,
+type=10
+)
+)
+or is-init-proc
+
+Category7:
+self:
+validation-category:1 / trust-cache-required
+parent:
+None
+
+Category8:
+self:
+(on-authorized-authapfs-volume or on-system-volume)
+and launch-type:CS_LAUNCH_TYPE_SYSDIAGNOSE(2)
+and validation-category:1 / trust-cache-required
+parent:
+(on-authorized-authapfs-volume or on-system-volume)
+and signing-identifier:'com.apple.sysdiagnosed'
+and validation-category:1 / trust-cache-required
+
+Category9:
+self:
+(
+(apple-internal or os-environment:'darwinos-ramdisk')
+and (on-authorized-authapfs-volume or on-system-volume)
+)
+and launch-type in [CS_LAUNCH_TYPE_APPLICATION(0), CS_LAUNCH_TYPE_SYSDIAGNOSE(2)]
+and validation-category:1 / trust-cache-required
+parent:
+None
+
+Category10:
+self:
+(on-authorized-authapfs-volume or on-system-volume)
+and launch-type in [CS_LAUNCH_TYPE_APPLICATION(0), CS_LAUNCH_TYPE_SYSDIAGNOSE(2)]
+and validation-category:1 / trust-cache-required
+parent:
+None
+
+Category12:
+self:
+(on-authorized-authapfs-volume or on-system-volume)
+and launch-type in [
+CS_LAUNCH_TYPE_APPLICATION(0),
+CS_LAUNCH_TYPE_NONE(1),
+CS_LAUNCH_TYPE_SYSDIAGNOSE(2)
+]
+and validation-category:1 / trust-cache-required
+parent:
+None
+
+Category13:
+self:
+launch-type in [CS_LAUNCH_TYPE_APPLICATION(0), CS_LAUNCH_TYPE_SYSDIAGNOSE(2)]
+and validation-category:1 / trust-cache-required
+parent:
+None
+
+Category14:
+self:
+(on-authorized-authapfs-volume or on-system-volume)
+and launch-type:CS_LAUNCH_TYPE_SYSTEM_SERVICE(3)
+and validation-category:1 / trust-cache-required
+parent:
+is-init-proc
+
+Category15:
+self:
+(on-authorized-authapfs-volume or on-system-volume)
+and launch-type in [CS_LAUNCH_TYPE_NONE(1), CS_LAUNCH_TYPE_SYSTEM_SERVICE(3)]
+and validation-category:1 / trust-cache-required
+parent:
+is-init-proc
+
+Category16:
+self:
+launch-type:CS_LAUNCH_TYPE_SYSTEM_SERVICE(3)
+and validation-category:1 / trust-cache-required
+parent:
+is-init-proc
+
+Category17:
+self:
+(
+(
+is-sip-protected
+or on-authorized-authapfs-volume
+or on-system-volume
+)
+and validation-category:1 / trust-cache-required
+)
+or apple-internal
+and launch-type:CS_LAUNCH_TYPE_SYSDIAGNOSE(2)
+parent:
+None
+
+Category18:
+self:
+(on-authorized-authapfs-volume or on-system-volume)
+and developer-mode
+and validation-category:1 / trust-cache-required
+parent:
+(
+(
+is-init-proc
+or signing-identifier:'com.apple.CoreDevice.dtdebugproxyd'
+)
+and validation-category:1 / trust-cache-required
+)
+or apple-internal
+
+Category20:
+self:
+(on-authorized-authapfs-volume or on-system-volume)
+and launch-type in [
+CS_LAUNCH_TYPE_APPLICATION(0),
+CS_LAUNCH_TYPE_NONE(1),
+CS_LAUNCH_TYPE_SYSTEM_SERVICE(3)
+]
+and validation-category:1 / trust-cache-required
+parent:
+None
+
+iaLibraryConstraints:
+(
+platform-identifier-for-current-process
+and signing-identifier in [
+'com.apple.osishelperd',
+'com.apple.osisstashhelper',
+'com.apple.InstallAssistant.DiskManagement',
+'com.apple.InstallAssistant.IACoreStorage',
+'com.apple.InstallAssistant.IA.bundle',
+'com.apple.InstallAssistant.libBaseIA.dylib',
+'com.apple.InstallAssistant.OSInstallerSetup',
+'com.apple.InstallAssistant.OSInstallerSetupInternal',
+'com.apple.InstallAssistant.IAESD',
+'com.apple.InstallAssistant.IAPackageKit',
+'com.apple.InstallAssistant.IABridgeOSInstall',
+'com.apple.InstallAssistant.IAMiniSoftwareUpdate',
+'com.apple.InstallAssistant.IAOSPersonalization',
+'com.apple.InstallAssistant.IAInstallerUtilities',
+'com.apple.InstallAssistant.createinstallmedia.dylib',
+'com.apple.InstallAssistant.osishelperd.dylib',
+'com.apple.InstallAssistant.osisstashhelper.dylib'
+]
+)
+or is-sip-protected
+or on-authorized-authapfs-volume
+or on-system-volume
+and validation-category:1 / trust-cache-required
+
+updateBrainLibraryConstraints:
+(
+platform-identifier-for-current-process
+and signing-identifier in [
+'com.apple.UpdateBrainLibrary'
+]
+)
+or is-sip-protected
+or on-authorized-authapfs-volume
+or on-system-volume
+and validation-category:1 / trust-cache-required
